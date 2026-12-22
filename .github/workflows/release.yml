@@ -1,0 +1,24 @@
+name: Publish Safe Hangup
+on:
+  push:
+    tags: ['v1.0.0']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and publish the tagged bundles
+        working-directory: dist
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum --check SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "Jitsi Meet Safe Hangup $GITHUB_REF_NAME" \
+            --notes-file ../RELEASE.md \
+            jitsi-meet-safe-hangup.js jitsi-meet-safe-hangup.min.js SHA256SUMS

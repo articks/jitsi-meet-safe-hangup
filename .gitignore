@@ -1,0 +1,7 @@
+node_modules/
+coverage/
+dist/*.map
+.deploy-keys/
+.DS_Store
+npm-debug.log*
+test/jitsi/.env

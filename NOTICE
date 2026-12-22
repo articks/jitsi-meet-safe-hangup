@@ -1,0 +1,14 @@
+Jitsi Meet Safe Hangup
+Copyright (c) 2026 Dmitry Karasev <articks@gmail.com>
+https://github.com/articks/jitsi-meet-safe-hangup
+
+The plugin code is free and open source software under the MIT License.
+Commercial use, modification and redistribution are permitted. Retain the
+copyright and license notices in copies or substantial portions.
+
+The unmodified handset artwork in assets/hangup.svg comes from Jitsi Meet
+and is included in both bundles under the Apache License 2.0 (LICENSE-JITSI).
+https://github.com/jitsi/jitsi-meet/blob/stable/jitsi-meet_11509/react/features/base/icons/svg/hangup.svg
+
+This independent project is not affiliated with or endorsed by 8x8, Inc.
+or the Jitsi project. Trademarks belong to their respective owners.
