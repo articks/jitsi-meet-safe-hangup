@@ -1,6 +1,6 @@
 # Jitsi Meet Safe Hangup
 
-[English](README.md) · [Скачать v1.0.0](https://github.com/articks/jitsi-meet-safe-hangup/releases/tag/v1.0.0)
+[English](README.md) · [Скачать v1.0.1](https://github.com/articks/jitsi-meet-safe-hangup/releases/tag/v1.0.1)
 
 Плагин для Jitsi Web защищает от случайного завершения встречи для всех. При открытии конференции напрямую в браузере красная трубка выполняет одно действие для любой роли, **включая модератора**. Выходит только тот, кто нажал кнопку. Остальные участники могут продолжать разговор.
 
@@ -12,16 +12,16 @@
 
 ## Подключение к Jitsi Web
 
-1. Скачайте `jitsi-meet-safe-hangup.min.js` из [релиза](https://github.com/articks/jitsi-meet-safe-hangup/releases/tag/v1.0.0) или соберите его из исходников. Скопируйте файл в `/usr/share/jitsi-meet/libs/` на каждом экземпляре Web.
+1. Скачайте `jitsi-meet-safe-hangup.min.js` и `jitsi-meet-safe-hangup.LICENSE.txt` из [релиза](https://github.com/articks/jitsi-meet-safe-hangup/releases/tag/v1.0.1) или соберите их локально. Скопируйте оба файла в `/usr/share/jitsi-meet/libs/` на каждом экземпляре Web. Браузер загружает только скрипт.
 2. Добавьте эту строку в конец `/usr/share/jitsi-meet/plugin.head.html`. Сохраните существующие скрипты. Jitsi подключает файл после `app.bundle.min.js`.
 
 ```html
-<script src="/libs/jitsi-meet-safe-hangup.min.js?v=1.0.0"></script>
+<script src="/libs/jitsi-meet-safe-hangup.min.js?v=1.0.1"></script>
 ```
 
 3. Откройте конференцию напрямую в новой вкладке. Оставьте `hangup` в настройках панели, чтобы сохранить работу встроенных клиентов. Менять `ENABLE_END_CONFERENCE` не требуется. Плагин работает без дополнительных настроек.
 
-В контейнерах сохраните оба файла при пересоздании. При обновлении замените JS и измените версию в адресе скрипта. Для отката удалите строку подключения и перезагрузите страницу.
+Сохраняйте оба файла и `plugin.head.html` при пересоздании контейнера. При обновлении замените JS вместе с файлом лицензии и измените версию в адресе скрипта. Для отката удалите строку подключения и перезагрузите страницу.
 
 ## Проверка с двумя участниками
 

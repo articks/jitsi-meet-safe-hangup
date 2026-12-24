@@ -12,9 +12,11 @@ provided as is, without warranty.
 ## Bundled artwork
 
 The original [handset](../assets/hangup.svg) from Jitsi Meet 11509 is
-distributed under [Apache 2.0](../LICENSE-JITSI). Both JavaScript files
-include the artwork, [attribution](../NOTICE) and full license texts.
-Preserve those headers when redistributing the bundles. If you modify the
+distributed under [Apache 2.0](../LICENSE-JITSI). Each script contains the
+artwork, the MIT license and a reference to the accompanying
+[`jitsi-meet-safe-hangup.LICENSE.txt`](../dist/jitsi-meet-safe-hangup.LICENSE.txt).
+Keep the script header and distribute this file alongside the script. It
+contains the [attribution](../NOTICE) and Jitsi's full license. If you modify the
 artwork, mark the changes and retain the applicable notices.
 
 The build and test dependencies have their own licenses. They are not shipped

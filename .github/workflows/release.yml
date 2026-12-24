@@ -1,7 +1,7 @@
 name: Publish Safe Hangup
 on:
   push:
-    tags: ['v1.0.0']
+    tags: ['v1.0.1']
 permissions:
   contents: write
 jobs:
@@ -21,4 +21,5 @@ jobs:
           gh release create "$GITHUB_REF_NAME" --verify-tag \
             --title "Jitsi Meet Safe Hangup $GITHUB_REF_NAME" \
             --notes-file ../RELEASE.md \
-            jitsi-meet-safe-hangup.js jitsi-meet-safe-hangup.min.js SHA256SUMS
+            jitsi-meet-safe-hangup.js jitsi-meet-safe-hangup.min.js \
+            jitsi-meet-safe-hangup.LICENSE.txt SHA256SUMS

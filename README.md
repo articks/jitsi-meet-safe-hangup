@@ -1,6 +1,6 @@
 # Jitsi Meet Safe Hangup
 
-[Русская версия](README.ru.md) · [Download v1.0.0](https://github.com/articks/jitsi-meet-safe-hangup/releases/tag/v1.0.0)
+[Русская версия](README.ru.md) · [Download v1.0.1](https://github.com/articks/jitsi-meet-safe-hangup/releases/tag/v1.0.1)
 
 A standalone web plugin that helps moderators avoid ending a meeting by mistake. On a conference page opened directly in the browser, the red handset has one action for every role **including moderators**. It disconnects the person who clicked it. The other participants can keep talking.
 
@@ -12,16 +12,16 @@ Free and open source software by [Dmitry Karasev](https://github.com/articks). T
 
 ## Install on Jitsi Web
 
-1. Download `jitsi-meet-safe-hangup.min.js` from the [release](https://github.com/articks/jitsi-meet-safe-hangup/releases/tag/v1.0.0) or build it locally from source. Copy it to `/usr/share/jitsi-meet/libs/` on each Web instance.
+1. Download `jitsi-meet-safe-hangup.min.js` and `jitsi-meet-safe-hangup.LICENSE.txt` from the [release](https://github.com/articks/jitsi-meet-safe-hangup/releases/tag/v1.0.1) or build them locally. Place both in `/usr/share/jitsi-meet/libs/` on each Web instance. The browser only loads the script.
 2. Append this line to `/usr/share/jitsi-meet/plugin.head.html`. Keep the existing scripts. Jitsi includes this file after `app.bundle.min.js`.
 
 ```html
-<script src="/libs/jitsi-meet-safe-hangup.min.js?v=1.0.0"></script>
+<script src="/libs/jitsi-meet-safe-hangup.min.js?v=1.0.1"></script>
 ```
 
 3. Open a fresh conference page directly. Keep `hangup` in the existing toolbar configuration so embedded clients retain their original behaviour. Leave `ENABLE_END_CONFERENCE` unchanged. The plugin requires no configuration.
 
-Persist both files across container replacements. To upgrade, replace the bundle and update the version in the script URL. To roll back, remove the script tag and reload the page.
+Keep both files and `plugin.head.html` across container replacements. To upgrade, replace the script and license file together and update the version in the URL. To roll back, remove the script tag and reload the page.
 
 ## Verify with two participants
 

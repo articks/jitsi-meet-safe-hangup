@@ -119,7 +119,7 @@ export function start(host: Host) {
     sync();
 
     return {
-        getVersion: () => '1.0.0',
+        getVersion: () => '1.0.1',
         getStatus: () => ({
             active: !stopped && button.isConnected && Boolean(applied),
             storeConnected: Boolean(store),

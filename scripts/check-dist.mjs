@@ -5,12 +5,20 @@ import { createHash } from 'node:crypto';
 
 const { version, name } = JSON.parse(await readFile('package.json', 'utf8'));
 const sums = await readFile('dist/SHA256SUMS', 'utf8');
+const licenseFile = name + '.LICENSE.txt';
+const license = await readFile('dist/' + licenseFile, 'utf8');
+const notice = await readFile('NOTICE', 'utf8');
+const upstream = await readFile('LICENSE-JITSI', 'utf8');
+assert.equal(license, notice + '\n' + upstream);
+assert(sums.includes(createHash('sha256').update(license).digest('hex') + '  ' + licenseFile));
 for (const file of [name + '.js', name + '.min.js']) {
     const js = await readFile('dist/' + file, 'utf8');
     assert(sums.includes(createHash('sha256').update(js).digest('hex') + '  ' + file));
-    for (const notice of ['LICENSE', 'LICENSE-JITSI', 'NOTICE']) {
-        assert(js.includes(await readFile(notice, 'utf8')), 'Missing ' + notice);
-    }
+    const header = js.slice(0, js.indexOf('*/') + 2);
+    assert(header.includes(await readFile('LICENSE', 'utf8')));
+    assert(header.includes('Apache-2.0') && header.includes(licenseFile));
+    assert(!js.includes(notice) && !js.includes(upstream));
+    assert(Buffer.byteLength(header) < 1500, 'Unexpectedly large license header');
     const { window: w } = new JSDOM('<div id="new-toolbox"><div class="toolbox-content-items"></div></div><iframe></iframe>',
         { url: 'https://localhost/test', runScripts: 'outside-only' });
     const frame = w.frames[0];
